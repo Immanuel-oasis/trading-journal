@@ -13,9 +13,8 @@ function createWindow() {
     }
   });
 
-  // Points to the built output of your Angular app inside the dist folder
-  // Replace 'angular-electron-app' with your exact project name found in angular.json
-  mainWindow.loadFile(path.join(__dirname, 'dist/angular-electron-app/browser/index.html'));
+ //  TODO: check this out
+  mainWindow.loadFile(path.join(__dirname, 'dist/trading-journal/browser/index.html'));
 
   mainWindow.on('closed', function () {
     mainWindow = null;
