@@ -1,10 +1,6 @@
-<nav style="background: #333; padding: 10px;">
-  <a routerLink="/dashboard" style="color: white; margin-right: 15px;">Dashboard</a>
-  <a routerLink="/details" style="color: white; margin-right: 15px;">Details</a>
-  <a routerLink="/tradelogs" style="color: white; margin-right: 15px;">TradeLogs</a>
-  <a routerLink="/edit" style="color: white;">Edit</a>
-</nav>
-
-<div style="padding: 20px;">
-  <router-outlet></router-outlet>
+<div class="flex h-screen bg-primary" >
+  <app-sidebar></app-sidebar>
+  <main class="flex-1 overflow-auto">
+    <router-outlet></router-outlet>
+  </main>
 </div>

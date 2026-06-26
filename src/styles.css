@@ -1,3 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme {
+  --color-primary: #F9F8F6;
+  --color-sidebar: #EEECE8;
+  --color-secondary: #C9A84C;
+  --color-profit: #4CAF82;
+  --color-loss: #E05C5C;
+  --color-textColor: #6B6B6B;
+}

@@ -21,7 +21,7 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
 
-  mainWindow.webContents.openDevTools();
+  // mainWindow.webContents.openDevTools();
 
   // mainWindow.loadFile(path.join(__dirname, 'dist/trading-journal/browser/index.html'));
 

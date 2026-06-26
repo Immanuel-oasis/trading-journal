@@ -1,0 +1,10 @@
+<div class="flex flex-col rounded-xl px-[24px] py-[20px] gap-[4px]" [ngClass]="variantClasses[variant]">
+    <span class="text-textColor">{{title}}</span>
+    <div class="flex flex-row justify-between items-end">
+        <span class="text-[28px] font-bold font-times" [ngClass]="computedClass">{{value}}</span>
+        <div class="flex flex-row items-center justify-center" >
+            <img [src]="icon" alt="" class="h-[6.4px] w-4 fill-red-500">
+            <span class="text-[14px]" [ngClass]="computedValClass">{{metric}}</span>
+        </div>
+    </div>
+</div>
