@@ -1,8 +1,8 @@
 const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 try {
-    require('electron-reloader')(module);
-} catch (e) {} 
+  require('electron-reloader')(module);
+} catch (e) { }
 
 let mainWindow;
 
@@ -21,7 +21,7 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
 
-  // mainWindow.webContents.openDevTools();
+  mainWindow.webContents.openDevTools();
 
   // mainWindow.loadFile(path.join(__dirname, 'dist/trading-journal/browser/index.html'));
 

@@ -1,46 +1,53 @@
-<div class="h-screen bg-primary flex flex-col w-full">
+<div class="h-screen flex flex-col w-full">
     <header class="flex flex-row justify-between px-[32px] h-[64px] items-center">
         <span class="font-inter text-[20px]">Dashboard</span>
         <div class="font-inter flex flex row gap-[16px]">
-            <app-button customClass="bg-white text-[#6B6B6B] flex flex-row gap-[8px] items-center justify-center hover:bg-primary">
+            <app-button
+                customClass="bg-white text-[#6B6B6B] flex flex-row gap-[8px] items-center justify-center hover:bg-primary">
                 <span>This Week</span>
-                <img src="down_arrow.svg" alt="">
+                <mat-icon>up_arrow</mat-icon>
             </app-button>
-            <app-button customClass="bg-secondary text-white flex flex-row gap-[8px] items-center justify-center">
-                <span>New Trade</span>
-                <img src="plus.svg" alt="">
-            </app-button>
+            <a routerLink="/edit" class="hover:cursor-pointer">
+                <app-button
+                    customClass="bg-secondary text-white flex flex-row gap-[8px] items-center justify-center hover:bg-green-500">
+                    <span>New Trade</span>
+                    <mat-icon>add</mat-icon>
+                </app-button>
+            </a>
         </div>
     </header>
     <main class="flex flex-col p-[32px] w-full gap-[32px]">
         <!-- Metrices -->
-        <div class="flex flex-row gap-2">
-            <app-metrics-card title="Total Trades" value="47" metric="12% vs Last Week" icon="trend.svg" variant="default"/>
-            <app-metrics-card title="Win Rate" value="68.4%" metric="4.2" icon="up_arrow.svg" variant="default"/>
-            <app-metrics-card title="Total P&L" value="N2M" metric="22%" icon="up_arrow.svg" variant="P&L" category="profit"/>
-            <app-metrics-card title="Best Trade" value="+$1,890.00" metric="EUR/USD.1:4.2RR" icon="trend.svg" variant="Best"/>
+        <div class="flex flex-row gap-2 flex-wrap">
+            <app-metrics-card title="Total Trades" value="47" metric="12% vs Last Week" icon="trend.svg"
+                variant="default" />
+            <app-metrics-card title="Win Rate" value="68.4%" metric="4.2" icon="up_arrow.svg" variant="default" />
+            <app-metrics-card title="Total P&L" value="N2M" metric="22%" icon="up_arrow.svg" variant="P&L"
+                category="profit" />
+            <app-metrics-card title="Best Trade" value="+$1,890.00" metric="EUR/USD.1:4.2RR" icon="trend.svg"
+                variant="Best" />
         </div>
         <!-- Insights -->
         <div class="flex flex-row justify-between gap-[32px]">
             <div class="flex flex-col gap-[16px] w-full">
                 <div class="flex flex-row justify-between">
                     <span>Recent Trades</span>
-                    <div class="flex flex-row justify-center gap-[4px]">
-                        <a routerLink="/tradelogs">
+                    <div class="">
+                        <a routerLink="/tradelogs" class="flex flex-row gap-[4px] items-center">
                             <span class="text-secondary">View All</span>
+                            <mat-icon class="rotate-180">keyboard_backspace</mat-icon>
                         </a>
-                        <img src="up_arrow.svg" alt="" class="rotate-90 w-[11.25px]">
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <app-trade-item/>
+                    <app-trade-item />
                 </div>
             </div>
             <div class="flex flex-col gap-[24px]">
                 <!-- performance Insights -->
                 <app-insights-card />
                 <!-- focus symbol -->
-                <app-focus-symbol-card/>
+                <app-focus-symbol-card />
             </div>
         </div>
     </main>

@@ -1,1 +1,211 @@
-<p>edit works!</p>
+<!-- Top Bar -->
+<header class="w-full max-w-[860px] mx-auto px-8 pt-8 flex justify-between items-center">
+  <div class="flex-1">
+    <button class="text-[14px] text-text-muted hover:text-primary transition-colors flex items-center gap-1 font-medium"
+      (click)="cancel()">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      Trade Log
+    </button>
+  </div>
+  <div class="flex-1 text-center">
+    <h1 class="text-[20px] font-medium text-text-main">New Trade</h1>
+  </div>
+  <div class="flex-1 flex justify-end items-center gap-6">
+    <button class="text-[14px] font-medium text-text-muted hover:text-text-main transition-colors" (click)="cancel()">
+      Cancel
+    </button>
+    <button
+      class="bg-primary text-white px-6 py-2.5 rounded-full font-medium text-[14px] shadow-sm hover:brightness-105 active:scale-95 transition-all"
+      (click)="save()">
+      Save Trade
+    </button>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="w-full max-w-[860px] mx-auto p-8 flex flex-col gap-5">
+  <!-- Section 1: Trade Details -->
+  <section class="bg-surface p-8 rounded-card shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-border-base">
+    <div class="grid grid-cols-2 gap-6">
+      <!-- Symbol -->
+      <div class="col-span-2">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Symbol *</label>
+        <input class="w-full bg-surface border-border-base rounded-input p-3 gold-focus transition-all text-[15px]"
+          placeholder="e.g. BTCUSD" type="text" [ngModel]="symbol()" (ngModelChange)="symbol.set($event)" />
+      </div>
+
+      <!-- Direction -->
+      <div class="col-span-2">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Direction</label>
+        <div class="flex gap-3">
+          <button type="button"
+            class="flex-1 py-3 border-2 rounded-full flex items-center justify-center gap-2 transition-all" [class]="direction() === 'long'
+              ? 'border-primary bg-[#FFFBF2] text-primary font-semibold'
+              : 'border-border-base text-text-muted'" (click)="setDir('long')">
+            <span class="material-symbols-outlined text-[18px]">trending_up</span> Long
+          </button>
+          <button type="button"
+            class="flex-1 py-3 border-2 rounded-full flex items-center justify-center gap-2 transition-all" [class]="direction() === 'short'
+              ? 'border-primary bg-[#FFFBF2] text-primary font-semibold'
+              : 'border-border-base text-text-muted'" (click)="setDir('short')">
+            <span class="material-symbols-outlined text-[18px]">trending_down</span> Short
+          </button>
+        </div>
+      </div>
+
+      <!-- Date & Time -->
+      <div class="col-span-1">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Date</label>
+        <input class="w-full bg-surface border-border-base rounded-input p-3 gold-focus transition-all text-[15px]"
+          type="date" [ngModel]="tradeDate()" (ngModelChange)="tradeDate.set($event)" />
+      </div>
+      <div class="col-span-1">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Time</label>
+        <input class="w-full bg-surface border-border-base rounded-input p-3 gold-focus transition-all text-[15px]"
+          type="time" [ngModel]="tradeTime()" (ngModelChange)="tradeTime.set($event)" />
+      </div>
+
+      <!-- Entry & Exit -->
+      <div class="col-span-1">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Entry Price</label>
+        <input class="w-full bg-surface border-border-base rounded-input p-3 gold-focus transition-all text-[15px]"
+          placeholder="0.00" type="number" [ngModel]="entryPrice()" (ngModelChange)="entryPrice.set($event)" />
+      </div>
+      <div class="col-span-1">
+        <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-2">Exit Price</label>
+        <input class="w-full bg-surface border-border-base rounded-input p-3 gold-focus transition-all text-[15px]"
+          placeholder="0.00" type="number" [ngModel]="exitPrice()" (ngModelChange)="exitPrice.set($event)" />
+      </div>
+
+      <!-- P&L Row -->
+      <div class="col-span-2 flex items-center justify-between p-4 bg-canvas/50 rounded-card border border-border-base">
+        <div>
+          <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-1">Profit & Loss</label>
+          <div class="text-[28px] font-semibold text-text-main">
+            {{ pnl() >= 0 ? '$' + pnl().toFixed(2) : '-$' + (-pnl()).toFixed(2) }}
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-[13px] text-text-muted">Auto-calculate</span>
+          <input class="w-5 h-5 rounded border-border-base text-primary focus:ring-primary/20" type="checkbox"
+            [ngModel]="autoCalculate()" (ngModelChange)="autoCalculate.set($event)" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Emotion -->
+  <section class="bg-surface p-8 rounded-card shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-border-base">
+    <h3 class="text-[16px] font-medium mb-6">How were you feeling going into this trade?</h3>
+    <div class="grid grid-cols-5 gap-3">
+      @for (emotion of emotions; track emotion.key) {
+      <button type="button" class="emotion-card border rounded-card p-4 flex flex-col items-center gap-2 transition-all"
+        [class]="selectedEmotion() === emotion.key
+            ? 'active border-primary'
+            : 'border-border-base'" (click)="selectEmotion(emotion.key)">
+        <span class="text-[32px]">{{ emotion.emoji }}</span>
+        <span class="text-[12px] font-medium text-center">{{ emotion.label }}</span>
+      </button>
+      }
+    </div>
+  </section>
+
+  <!-- Section 3: Screenshots -->
+  <section class="grid grid-cols-2 gap-4">
+    <label
+      class="upload-zone bg-[#FAFAF8] border-[1.5px] border-dashed border-border-base rounded-card p-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all bg-cover bg-center"
+      [style.background-image]="beforeImage() ? 'url(' + beforeImage() + ')' : null">
+      @if (!beforeImage()) {
+      <span class="material-symbols-outlined text-primary text-[32px]">add_a_photo</span>
+      <div class="text-center">
+        <p class="text-[14px] font-medium">Before the trade</p>
+        <p class="text-[11px] text-text-muted">Setup and thesis</p>
+      </div>
+      }
+      <input type="file" accept="image/*" class="hidden" (change)="onImageSelected($event, 'before')" />
+    </label>
+
+    <label
+      class="upload-zone bg-[#FAFAF8] border-[1.5px] border-dashed border-border-base rounded-card p-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all bg-cover bg-center"
+      [style.background-image]="afterImage() ? 'url(' + afterImage() + ')' : null">
+      @if (!afterImage()) {
+      <span class="material-symbols-outlined text-primary text-[32px]">add_a_photo</span>
+      <div class="text-center">
+        <p class="text-[14px] font-medium">After the trade</p>
+        <p class="text-[11px] text-text-muted">Exit results</p>
+      </div>
+      }
+      <input type="file" accept="image/*" class="hidden" (change)="onImageSelected($event, 'after')" />
+    </label>
+  </section>
+
+  <!-- Section 4: Journal Notes -->
+  <section
+    class="bg-surface p-8 rounded-card shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-border-base flex flex-col gap-8">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-[3px] h-[18px] bg-primary rounded-full"></div>
+        <label class="text-[15px] font-bold">Entry Conditions</label>
+      </div>
+      <textarea
+        class="w-full bg-surface border-border-base rounded-input p-4 gold-focus transition-all text-[15px] leading-[1.7] h-32"
+        placeholder="Describe the technical or fundamental catalyst..." [ngModel]="entryTradeConditions()"
+        (ngModelChange)="entryTradeConditions.set($event)"></textarea>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-[3px] h-[18px] bg-primary rounded-full"></div>
+        <label class="text-[15px] font-bold">What happened</label>
+      </div>
+      <textarea
+        class="w-full bg-surface border-border-base rounded-input p-4 gold-focus transition-all text-[15px] leading-[1.7] h-32"
+        placeholder="Walk through the trade progression..." [ngModel]="whatHappened()"
+        (ngModelChange)="whatHappened.set($event)"></textarea>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-[3px] h-[18px] bg-primary rounded-full"></div>
+        <label class="text-[15px] font-bold">Feelings & psychology</label>
+      </div>
+      <textarea
+        class="w-full bg-surface border-border-base rounded-input p-4 gold-focus transition-all text-[15px] leading-[1.7] h-32"
+        placeholder="Reflect on your mental state during the holding period..." [ngModel]="feelingsAndPsychology()"
+        (ngModelChange)="feelingsAndPsychology.set($event)"></textarea>
+    </div>
+  </section>
+
+  <!-- Section 5: Tags -->
+  <section class="bg-surface p-6 rounded-card shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-border-base">
+    <label class="block text-[12px] font-bold tracking-wider text-text-muted uppercase mb-4">Tags</label>
+    <div class="flex flex-wrap gap-2 items-center">
+      @for (tag of tags(); track tag) {
+      <div class="pill-gold px-3 py-1 rounded-full text-[13px] flex items-center gap-2 border border-primary">
+        {{ tag }}
+        <button type="button" class="material-symbols-outlined text-[14px]" (click)="removeTag(tag)">close</button>
+      </div>
+      }
+      <input class="bg-transparent border-none focus:ring-0 text-[13px] p-1 italic placeholder:text-text-muted/50"
+        placeholder="+ Add tag..." type="text" [ngModel]="newTagText()" (ngModelChange)="newTagText.set($event)"
+        (keydown.enter)="addTag()" />
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Bar -->
+  <div
+    class="sticky bottom-8 mt-4 bg-surface p-4 rounded-card shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-border-base flex justify-between items-center z-50">
+    <button type="button" class="px-6 text-[14px] font-medium text-text-muted hover:text-text-main transition-colors"
+      (click)="cancel()">
+      Cancel
+    </button>
+    <button type="button"
+      class="bg-primary text-white px-10 py-3 rounded-full font-bold text-[15px] shadow-md hover:brightness-105 active:scale-95 transition-all"
+      (click)="save()">
+      Save Trade Entry
+    </button>
+  </div>
+</main>
+
+<div class="h-16"></div>
+<!-- Spacer for sticky bar -->
